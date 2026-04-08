@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About — JinnChat</title>
+<link rel="stylesheet" href="/css/style.css"/>
+<style>
+.page-hero { position: relative; z-index: 1; text-align: center; padding: 4rem 1.5rem 2rem; }
+.page-hero h1 { font-family: 'Creepster', cursive; font-size: clamp(2rem,5vw,3rem); color: #fff; letter-spacing: 2px; margin-bottom: 0.75rem; }
+.page-hero p { color: var(--muted); font-size: 1rem; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+.prose { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.prose p { margin-bottom: 1.2rem; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.prose p strong { color: var(--text); }
+.highlight { background: rgba(139,92,246,0.1); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 1rem 1.5rem; margin: 1.5rem 0; color: var(--text); font-size: 0.97rem; line-height: 1.7; }
+.cta-box { text-align: center; background: rgba(139,92,246,0.08); border: 1px solid var(--border2); border-radius: 16px; padding: 2.5rem 2rem; margin-top: 2rem; }
+.cta-box h3 { font-family: 'Creepster', cursive; font-size: 1.7rem; color: #fff; margin-bottom: 0.75rem; }
+.cta-box p { color: var(--muted); margin-bottom: 1.5rem; }
+</style>
+</head>
+<body>
+<div class="stars-bg"></div>
+<nav>
+  <a class="nav-logo" href="/">👻 jinnChat</a>
+  <div class="nav-links">
+    <a href="/about" class="active">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
+    <button class="btn-primary" style="padding:0.5rem 1.3rem;font-size:0.88rem;" onclick="location.href='/chat'">✨ Start Chatting</button>
+  </div>
+  <button class="nav-mobile-btn" onclick="document.getElementById('mob').classList.toggle('open')">☰</button>
+</nav>
+<div class="mobile-menu" id="mob">
+  <a href="/">Home</a><a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
+</div>
+
+<div class="page-hero">
+  <div style="font-size:4rem;margin-bottom:1rem;" class="float">👻</div>
+  <h1>What is JinnChat?</h1>
+  <p>The spirit realm of anonymous conversation.</p>
+</div>
+
+<div class="prose">
+  <p><strong>JinnChat</strong> is a free anonymous chat platform that lets you talk to strangers from anywhere in the world. With just one click, you are instantly connected to another random user — a "jinn".</p>
+  <p>There are no accounts, no usernames, and no personal profiles. JinnChat focuses on simple and private conversations between people who just want to chat.</p>
+  <div class="highlight">Every conversation is temporary and completely anonymous. When a chat ends, both users disappear — just like a jinn fading away.</div>
+  <p>Whether you want to meet someone new, share thoughts, ask questions, or simply pass the time, JinnChat makes it easy to start a random chat with strangers instantly.</p>
+  <p>Similar to classic random chat sites, JinnChat connects two people in a private conversation without requiring signup or personal information.</p>
+  <p>We believe in the power of serendipitous conversation — the idea that a random stranger might be exactly the person you needed to talk to today.</p>
+  <div class="cta-box">
+    <h3>🔮 Ready to enter the spirit realm?</h3>
+    <p>Tap Start Chatting and a jinn will appear.</p>
+    <a class="btn-primary" href="/chat">✨ Start Chatting</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-links"><a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
+  <div>© 2026 jinnChat • Talk to strangers anonymously</div>
+</footer>
+</body>
+</html>

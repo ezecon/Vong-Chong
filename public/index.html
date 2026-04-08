@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JinnChat — Free Anonymous Chat with Strangers</title>
+<meta name="description" content="JinnChat is a free anonymous chat platform. Talk to strangers instantly with no registration required."/>
+<link rel="stylesheet" href="/css/style.css"/>
+<style>
+.hero {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 5.5rem 1.5rem 4rem; min-height: 88vh;
+}
+.hero-emoji { font-size: 5.5rem; margin-bottom: 1.5rem; filter: drop-shadow(0 0 28px rgba(139,92,246,0.55)); display: block; }
+.hero h1 { font-family: 'Creepster', cursive; font-size: clamp(2rem,6vw,3.6rem); color: #fff; margin-bottom: 1.1rem; letter-spacing: 2px; line-height: 1.15; }
+.hero h1 span { color: var(--accent2); }
+.hero p { font-size: 1.1rem; color: var(--muted); max-width: 500px; margin-bottom: 2.5rem; line-height: 1.7; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3.5rem; }
+.stats { display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center; }
+.stat { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.stat-num { font-family: 'Creepster', cursive; font-size: 2rem; color: var(--accent2); letter-spacing: 1px; }
+.stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 0.35rem; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem; }
+.feature-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem 1.5rem; transition: border-color 0.2s, transform 0.2s; }
+.feature-card:hover { border-color: var(--border2); transform: translateY(-5px); }
+.feature-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+.feature-card h3 { font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
+.feature-card p { font-size: 0.91rem; color: var(--muted); line-height: 1.65; }
+.steps { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+.step { display: flex; flex-direction: column; align-items: center; text-align: center; flex: 1; min-width: 160px; max-width: 220px; }
+.step-num { width: 52px; height: 52px; border-radius: 50%; background: rgba(139,92,246,0.2); border: 2px solid var(--border2); display: flex; align-items: center; justify-content: center; font-family: 'Creepster', cursive; font-size: 1.6rem; color: var(--accent2); margin-bottom: 1rem; }
+.step h4 { font-weight: 800; color: #fff; margin-bottom: 0.4rem; font-size: 0.97rem; }
+.step p { font-size: 0.87rem; color: var(--muted); line-height: 1.5; }
+.step-arrow { font-size: 1.5rem; color: var(--border2); align-self: center; margin-top: -1.5rem; }
+.faq-list { display: flex; flex-direction: column; gap: 1rem; }
+.faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.faq-q { width: 100%; background: none; border: none; text-align: left; padding: 1.2rem 1.5rem; color: var(--text); font-family: 'Nunito', sans-serif; font-size: 0.97rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.faq-q:hover { color: var(--accent2); }
+.faq-chevron { color: var(--accent2); font-size: 1rem; transition: transform 0.2s; flex-shrink: 0; }
+.faq-q.open .faq-chevron { transform: rotate(180deg); }
+.faq-a { display: none; padding: 1rem 1.5rem 1.2rem; font-size: 0.91rem; color: var(--muted); line-height: 1.65; border-top: 1px solid var(--border); }
+.faq-a.open { display: block; }
+.warning-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: var(--bg2); border-top: 1px solid var(--border); padding: 0.75rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.85rem; color: var(--muted); }
+.warning-banner span { flex: 1; }
+.warning-close { background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
+.warning-close:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="stars-bg"></div>
+<nav>
+  <a class="nav-logo" href="/">👻 jinnChat</a>
+  <div class="nav-links">
+    <a href="/about">About</a>
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+    <button class="btn-primary" style="padding:0.5rem 1.3rem;font-size:0.88rem;" onclick="location.href='/chat'">✨ Start Chatting</button>
+  </div>
+  <button class="nav-mobile-btn" onclick="document.getElementById('mob').classList.toggle('open')">☰</button>
+</nav>
+<div class="mobile-menu" id="mob">
+  <a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>
+  <a href="/chat" style="color:var(--accent2);">✨ Start Chatting</a>
+</div>
+
+<section class="hero">
+  <span class="hero-emoji float">👻</span>
+  <h1>Free Anonymous Chat<br>with <span>Strangers</span></h1>
+  <p>The best free anonymous chat with no registration. Connect instantly and stay 100% private. Vanish like a jinn.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="location.href='/chat'">✨ Start Chatting</button>
+    <a class="btn-secondary" href="/about">Learn More</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="s-online">—</div><div class="stat-label"><span class="pulse-dot"></span> Jinns Online</div></div>
+    <div class="stat"><div class="stat-num" id="s-total">—</div><div class="stat-label">👻 Total Jinns</div></div>
+    <div class="stat"><div class="stat-num" id="s-msgs">—</div><div class="stat-label">🚀 Messages Sent</div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <h2 class="section-title">Experience Free Anonymous Chat<br>with No Registration</h2>
+  <p class="section-sub">In a world where privacy is becoming rare, JinnChat offers the ultimate free anonymous chat with strangers.</p>
+  <div class="features-grid">
+    <div class="feature-card"><span class="feature-icon">🔒</span><h3>No Registration Required</h3><p>Skip the long forms. Start a stranger chat in one click. We don't ask for your email, phone number, or name.</p></div>
+    <div class="feature-card"><span class="feature-icon">⚡</span><h3>Instant Matchmaking</h3><p>Our "Summoning" algorithm connects you with thousands of active users worldwide for a seamless random chat experience.</p></div>
+    <div class="feature-card"><span class="feature-icon">📱</span><h3>Mobile Friendly</h3><p>JinnChat is optimized for all devices. Chat on the go from your browser — no app install needed.</p></div>
+    <div class="feature-card"><span class="feature-icon">🛡️</span><h3>Moderation & Safety</h3><p>Built-in reporting tools and anti-abuse controls keep the spirit realm safe for everyone.</p></div>
+    <div class="feature-card"><span class="feature-icon">💨</span><h3>Vanish Like a Jinn</h3><p>Every conversation is temporary. When a chat ends, both users disappear — no traces, no logs.</p></div>
+    <div class="feature-card"><span class="feature-icon">🆓</span><h3>100% Free Forever</h3><p>JinnChat is and always will be completely free. No premium plans, no hidden fees, ever.</p></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-sub">Three simple steps to enter the spirit realm.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h4>Click Start</h4><p>Tap "Start Chatting" — no sign-up, no forms, instant access.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step"><div class="step-num">2</div><h4>Get Matched</h4><p>Our Summoning algorithm finds you a random anonymous Jinn in seconds.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step"><div class="step-num">3</div><h4>Chat & Vanish</h4><p>Have your conversation, then disappear. Leave no trace, start fresh anytime.</p></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is JinnChat really anonymous? <span class="faq-chevron">▾</span></button><div class="faq-a">Yes. We do not store logs of your personal identity. Your connection to the "spirit realm" is private, making it the safest way to chat with strangers online.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is this a free anonymous chat with no registration? <span class="faq-chevron">▾</span></button><div class="faq-a">Yes, JinnChat is 100% free. You can enjoy an anonymous chat with strangers without ever filling out a form or providing an email address.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I start a new chat? <span class="faq-chevron">▾</span></button><div class="faq-a">Simply click the "New Chat" button to end your current session and immediately find a new person to talk to.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is JinnChat safe to use? <span class="faq-chevron">▾</span></button><div class="faq-a">We have built-in reporting and anti-abuse controls. You can report any user at any time. We take safety seriously and act on reports promptly.</div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0; text-align:center;">
+  <div style="background:rgba(139,92,246,0.1);border:1px solid var(--border2);border-radius:20px;padding:3rem 2rem;">
+    <div style="font-size:3.5rem;margin-bottom:1rem;">🔮</div>
+    <h2 style="font-family:'Creepster',cursive;font-size:2rem;color:#fff;margin-bottom:0.75rem;letter-spacing:1px;">Ready to Meet a Jinn?</h2>
+    <p style="color:var(--muted);margin-bottom:2rem;font-size:1rem;">Join thousands of anonymous jinns chatting right now. No sign-up needed.</p>
+    <button class="btn-primary" style="font-size:1.1rem;padding:1rem 2.8rem;" onclick="location.href='/chat'">✨ Start Chatting Now</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links"><a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
+  <div>© 2026 jinnChat • Talk to strangers anonymously</div>
+</footer>
+
+<div class="warning-banner" id="wb">
+  <span>⚠️ Do not share personal information. Stay safe and report inappropriate behavior.</span>
+  <button class="warning-close" onclick="document.getElementById('wb').remove()">✕</button>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+function toggleFaq(btn) {
+  const a = btn.nextElementSibling;
+  const open = a.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(x => x.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(x => x.classList.remove('open'));
+  if (!open) { a.classList.add('open'); btn.classList.add('open'); }
+}
+
+const socket = io();
+socket.on('stats', (s) => {
+  document.getElementById('s-online').textContent = s.online.toLocaleString();
+  document.getElementById('s-total').textContent = s.total.toLocaleString();
+  document.getElementById('s-msgs').textContent = s.messages.toLocaleString();
+});
+</script>
+</body>
+</html>
